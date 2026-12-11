@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Your Name – Web Development Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name, a college student and web development intern at Thiranex learning HTML5, CSS and JavaScript.">
+  <meta name="keywords" content="portfolio, web developer, HTML5, student, intern, Your Name">
+  <meta name="author" content="Your Name">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Your Name – Web Development Portfolio">
+  <meta property="og:description" content="Personal portfolio of a college student and web development intern.">
+  <meta property="og:type" content="website">
+  <style>
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #ffffff;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: #1d4ed8; }
+    a:hover { color: #1e3a8a; }
+    h1, h2, h3 { line-height: 1.25; color: #0f172a; }
+    h1:focus { outline: none; }
+
+    /* ---------- Keyboard focus ---------- */
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 3px;
+    }
+    .site-header a:focus-visible { outline-color: #facc15; }
+
+    /* ---------- Skip link and hidden text ---------- */
+    .skip-link {
+      position: absolute; left: 1rem; top: -4rem;
+      padding: 0.75rem 1rem;
+      background: #facc15; color: #000; font-weight: bold; z-index: 100;
+    }
+    .skip-link:focus { top: 1rem; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- Header and nav ---------- */
+    .site-header {
+      background: #0f172a; color: #ffffff;
+      padding: 1rem 1.5rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem;
+    }
+    .brand { margin: 0; font-size: 1.4rem; font-weight: bold; }
+    .nav-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .nav-list a {
+      display: block; padding: 0.5rem 0.9rem;
+      color: #ffffff; text-decoration: none; border-radius: 4px;
+    }
+    .nav-list a:hover { background: #1e293b; text-decoration: underline; }
+    .nav-list a[aria-current="page"] {
+      background: #1d4ed8; font-weight: bold; text-decoration: underline;
+    }
+
+    /* ---------- Main ---------- */
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+    section { margin-bottom: 2.5rem; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;
+      background: #eff6ff; padding: 2rem; border-radius: 8px;
+    }
+    .hero-text { flex: 1 1 300px; }
+    .hero-image { margin: 0; }
+    .hero-image img, .two-column img { border-radius: 50%; }
+    .lead { font-size: 1.15rem; }
+
+    /* ---------- Buttons ---------- */
+    .button {
+      display: inline-block; padding: 0.7rem 1.4rem; margin: 0.25rem 0.5rem 0.25rem 0;
+      background: #1d4ed8; color: #ffffff; font-size: 1rem; font-weight: bold;
+      text-decoration: none; border: 2px solid #1d4ed8; border-radius: 6px; cursor: pointer;
+    }
+    .button:hover { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+    .button-outline { background: transparent; color: #1d4ed8; }
+    .button-outline:hover { background: #1d4ed8; color: #ffffff; }
+
+    /* ---------- Cards ---------- */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
+    }
+    .card {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 1rem 1.25rem; margin-bottom: 1rem;
+    }
+    .card h3 { margin-top: 0; }
+
+    /* ---------- About ---------- */
+    .two-column { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+    .two-column > div { flex: 1 1 300px; }
+    .two-column figure { margin: 0; text-align: center; }
+    figcaption { font-size: 0.9rem; color: #334155; }
+
+    .timeline { list-style: none; padding: 0; margin: 0; }
+
+    /* ---------- Aside ---------- */
+    .note {
+      background: #fefce8; border-left: 6px solid #a16207;
+      padding: 1rem 1.25rem; border-radius: 4px;
+    }
+    .note h2 { margin-top: 0; font-size: 1.25rem; }
+
+    /* ---------- Form ---------- */
+    .form-group { margin-bottom: 1.25rem; max-width: 520px; }
+    label { display: block; margin-bottom: 0.3rem; font-weight: bold; }
+    input[type="text"], input[type="email"], textarea {
+      display: block; width: 100%; padding: 0.65rem; font-size: 1rem;
+      font-family: inherit; color: #1a1a2e; background: #ffffff;
+      border: 2px solid #475569; border-radius: 4px;
+    }
+    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1c; }
+    .hint { display: block; margin-top: 0.25rem; font-size: 0.9rem; color: #334155; }
+    .error-message {
+      display: block; margin-top: 0.25rem; font-size: 0.95rem;
+      font-weight: bold; color: #b91c1c;
+    }
+    .form-status { max-width: 520px; }
+    .form-status.success {
+      padding: 0.75rem 1rem; margin-bottom: 1rem; background: #dcfce7;
+      color: #14532d; border: 2px solid #166534; border-radius: 4px;
+    }
+    .form-status.failure {
+      padding: 0.75rem 1rem; margin-bottom: 1rem; background: #fee2e2;
+      color: #7f1d1d; border: 2px solid #b91c1c; border-radius: 4px;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: #0f172a; color: #ffffff; text-align: center; padding: 1.5rem; }
+    .site-footer p { margin: 0.25rem 0; }
+    .site-footer a { color: #93c5fd; }
+    .site-footer a:focus-visible { outline-color: #facc15; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <p class="brand">Your Name</p>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home" data-page="home">Home</a></li>
+        <li><a href="#about" data-page="about">About Me</a></li>
+        <li><a href="#skills" data-page="skills">Skills</a></li>
+        <li><a href="#projects" data-page="projects">Projects</a></li>
+        <li><a href="#education" data-page="education">Education</a></li>
+        <li><a href="#contact" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================== HOME ===================== -->
+    <div class="page" id="home" data-title="Home">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-text">
+          <h1 id="hero-heading" tabindex="-1">Hi, I'm Your Name</h1>
+          <p class="lead">I am a college student and web development intern at Thiranex. I build simple, accessible websites using HTML5, CSS and JavaScript.</p>
+          <p>
+            <a class="button" href="#projects">View My Projects</a>
+            <a class="button button-outline" href="#contact">Contact Me</a>
+          </p>
+        </div>
+        <figure class="hero-image">
+          <img class="profile-img" width="200" height="200" alt="Profile picture of Your Name, a student developer">
+        </figure>
+      </section>
+
+      <section aria-labelledby="focus-heading">
+        <h2 id="focus-heading">What I Focus On</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Semantic HTML</h3>
+            <p>I write meaningful markup so that browsers, search engines and assistive technologies understand my pages.</p>
+          </article>
+          <article class="card">
+            <h3>Accessibility</h3>
+            <p>I care about keyboard navigation, readable colors and screen-reader friendly forms so everyone can use my work.</p>
+          </article>
+          <article class="card">
+            <h3>Continuous Learning</h3>
+            <p>As an intern, I am growing every day by building real projects and learning from feedback.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="note" aria-labelledby="home-aside">
+        <h2 id="home-aside">Currently</h2>
+        <p>Interning at Thiranex and learning web development. Open to collaboration and learning opportunities.</p>
+      </aside>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <div class="page" id="about" data-title="About Me">
+      <h1 tabindex="-1">About Me</h1>
+
+      <section class="two-column" aria-labelledby="story-heading">
+        <div>
+          <h2 id="story-heading">My Story</h2>
+          <p>Hello! I am Your Name, a student at Your College Name. I became interested in web development when I built my first web page and saw my own text appear in the browser.</p>
+          <p>I am currently a web development intern at Thiranex, where I am learning how professional websites are planned and built. This portfolio is my first internship project.</p>
+        </div>
+        <figure>
+          <img class="profile-img" width="200" height="200" alt="Profile picture of Your Name">
+          <figcaption>Your Name, web development intern</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="interests-heading">
+        <h2 id="interests-heading">My Interests</h2>
+        <article class="card">
+          <h3>Web Development</h3>
+          <p>I enjoy turning ideas into working pages and learning how the web works.</p>
+        </article>
+        <article class="card">
+          <h3>Accessible Design</h3>
+          <p>I believe the web should be usable by everyone, regardless of ability.</p>
+        </article>
+        <article class="card">
+          <h3>Beyond Coding</h3>
+          <p>In my free time I enjoy reading, music and exploring new technology.</p>
+        </article>
+      </section>
+
+      <aside class="note" aria-labelledby="facts-heading">
+        <h2 id="facts-heading">Quick Facts</h2>
+        <ul>
+          <li>Role: Web Development Intern</li>
+          <li>Company: Thiranex</li>
+          <li>College: Your College Name</li>
+          <li>Learning: HTML5, CSS, JavaScript</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- ===================== SKILLS ===================== -->
+    <div class="page" id="skills" data-title="Skills">
+      <h1 tabindex="-1">My Skills</h1>
+
+      <section aria-labelledby="technical-heading">
+        <h2 id="technical-heading">Technical Skills</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>HTML5</h3>
+            <p>Semantic elements, forms, accessibility attributes and SEO-friendly structure.</p>
+            <p><strong>Level:</strong> Beginner – Intermediate</p>
+          </article>
+          <article class="card">
+            <h3>CSS3</h3>
+            <p>Basic styling, colors, typography and simple layouts.</p>
+            <p><strong>Level:</strong> Beginner</p>
+          </article>
+          <article class="card">
+            <h3>JavaScript</h3>
+            <p>DOM basics, events and simple form validation.</p>
+            <p><strong>Level:</strong> Beginner</p>
+          </article>
+          <article class="card">
+            <h3>Git &amp; GitHub</h3>
+            <p>Saving code history and sharing projects online.</p>
+            <p><strong>Level:</strong> Beginner</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-heading">
+        <h2 id="tools-heading">Tools I Use</h2>
+        <ul>
+          <li>Visual Studio Code</li>
+          <li>Google Chrome DevTools</li>
+          <li>Google Lighthouse</li>
+          <li>Git and GitHub</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="soft-heading">
+        <h2 id="soft-heading">Soft Skills</h2>
+        <ul>
+          <li>Problem solving</li>
+          <li>Teamwork and communication</li>
+          <li>Time management</li>
+          <li>Willingness to learn and accept feedback</li>
+        </ul>
+      </section>
+
+      <aside class="note" aria-labelledby="learning-heading">
+        <h2 id="learning-heading">Currently Learning</h2>
+        <p>Responsive design, advanced CSS layouts and more JavaScript.</p>
+      </aside>
+    </div>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <div class="page" id="projects" data-title="Projects">
+      <h1 tabindex="-1">My Projects</h1>
+
+      <section aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured Projects</h2>
+
+        <article class="card">
+          <h3>Multi-Page Portfolio Website</h3>
+          <p>An accessible, SEO-friendly portfolio built with semantic HTML5 as part of my Thiranex internship.</p>
+          <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – Portfolio Website project</span></a></p>
+        </article>
+
+        <article class="card">
+          <h3>To-Do List App</h3>
+          <p>A simple task manager where users can add and remove tasks. It helped me practice JavaScript events and the DOM.</p>
+          <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – To-Do List App project</span></a></p>
+        </article>
+
+        <article class="card">
+          <h3>Landing Page Design</h3>
+          <p>A one-page landing page for a fictional café, focused on clean structure and readable colors.</p>
+          <p><strong>Technologies:</strong> HTML5, CSS3</p>
+          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – Landing Page project</span></a></p>
+        </article>
+      </section>
+
+      <aside class="note" aria-labelledby="proj-note">
+        <h2 id="proj-note">Note</h2>
+        <p>Replace these sample projects and links with your own work as you build more.</p>
+      </aside>
+    </div>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <div class="page" id="education" data-title="Education">
+      <h1 tabindex="-1">Education</h1>
+
+      <section aria-labelledby="academic-heading">
+        <h2 id="academic-heading">Academic Background</h2>
+        <ol class="timeline">
+          <li>
+            <article class="card">
+              <h3>Bachelor's Degree in Your Field</h3>
+              <p>Your College Name</p>
+              <p><time datetime="2024">2024</time> – <time datetime="2028">2028 (expected)</time></p>
+              <p>Studying core computer science subjects and building web projects.</p>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <h3>Higher Secondary (Class 12)</h3>
+              <p>Your School Name</p>
+              <p><time datetime="2024">Completed 2024</time></p>
+              <p>Completed with a focus on science and mathematics.</p>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="cert-heading">
+        <h2 id="cert-heading">Certifications &amp; Training</h2>
+        <article class="card">
+          <h3>Web Development Internship</h3>
+          <p>Thiranex – <time datetime="2026">2026</time></p>
+          <p>Hands-on training in HTML5, accessibility and SEO.</p>
+        </article>
+      </section>
+
+      <aside class="note" aria-labelledby="goal-heading">
+        <h2 id="goal-heading">Learning Goal</h2>
+        <p>To become a skilled front-end developer who builds accessible web experiences.</p>
+      </aside>
+    </div>
+
+    <!-- ===================== CONTACT ===================== -->
+    <div class="page" id="contact" data-title="Contact">
+      <h1 tabindex="-1">Contact Me</h1>
+
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading">Send a Message</h2>
+        <p>Fields marked with <span aria-hidden="true">*</span><span class="visually-hidden">an asterisk</span> are required.</p>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+
+        <form id="contact-form" action="#contact" method="post" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <span id="name-error" class="error-message"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+            <span id="email-hint" class="hint">Example: name@example.com</span>
+            <span id="email-error" class="error-message"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span aria-hidden="true">*</span></label>
+            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+            <span id="subject-error" class="error-message"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required aria-describedby="message-hint message-error"></textarea>
+            <span id="message-hint" class="hint">Please write at least 10 characters.</span>
+            <span id="message-error" class="error-message"></span>
+          </div>
+
+          <button type="submit" class="button">Send Message</button>
+        </form>
+      </section>
+
+      <aside class="note" aria-labelledby="details-heading">
+        <h2 id="details-heading">Other Ways to Reach Me</h2>
+        <ul>
+          <li>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+          <li>GitHub: <a href="https://github.com/your-username">github.com/your-username</a></li>
+        </ul>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Your Name. Built with semantic HTML5.</p>
+    <p><a href="#contact">Get in touch</a></p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      /* ---------- 1. Profile image (built-in placeholder, no extra file needed) ---------- */
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+                '<rect width="200" height="200" fill="#dbeafe"/>' +
+                '<circle cx="100" cy="80" r="38" fill="#1d4ed8"/>' +
+                '<path d="M30 190c0-45 31-70 70-70s70 25 70 70z" fill="#1d4ed8"/></svg>';
+      var imgSrc = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.querySelectorAll(".profile-img").forEach(function (img) {
+        img.src = imgSrc;
+      });
+
+      /* ---------- 2. Footer year ---------- */
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* ---------- 3. Page switching ---------- */
+      var pages = document.querySelectorAll(".page");
+      var navLinks = document.querySelectorAll(".nav-list a");
+      var siteName = "Your Name – Web Development Portfolio";
+      var firstLoad = true;
+
+      function showPage() {
+        var id = window.location.hash.replace("#", "");
+        if (id === "main-content") { return; }   // skip link, do not switch page
+
+        var target = document.getElementById(id);
+        if (!target || !target.classList.contains("page")) {
+          id = "home";
+          target = document.getElementById("home");
+        }
+
+        pages.forEach(function (page) {
+          page.hidden = (page !== target);
+        });
+
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("data-page") === id) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        document.title = target.getAttribute("data-title") + " | " + siteName;
+        window.scrollTo(0, 0);
+
+        // Move focus to the page heading so screen readers announce the new page
+        if (!firstLoad) {
+          var heading = target.querySelector("h1");
+          if (heading) { heading.focus(); }
+        }
+        firstLoad = false;
+      }
+
+      window.addEventListener("hashchange", showPage);
+      showPage();
+
+      /* ---------- 4. Contact form validation ---------- */
+      var form = document.getElementById("contact-form");
+      var status = document.getElementById("form-status");
+      var fields = ["name", "email", "subject", "message"];
+
+      function getError(field) {
+        var value = field.value.trim();
+
+        if (field.id === "name") {
+          if (value === "") return "Please enter your full name.";
+          if (value.length < 2) return "Your name must be at least 2 characters.";
+        }
+        if (field.id === "email") {
+          var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (value === "") return "Please enter your email address.";
+          if (!pattern.test(value)) return "Please enter a valid email address, like name@example.com.";
+        }
+        if (field.id === "subject") {
+          if (value === "") return "Please enter a subject.";
+          if (value.length < 3) return "The subject must be at least 3 characters.";
+        }
+        if (field.id === "message") {
+          if (value === "") return "Please write a message.";
+          if (value.length < 10) return "Your message must be at least 10 characters.";
+        }
+        return "";
+      }
+
+      function showError(field) {
+        var box = document.getElementById(field.id + "-error");
+        var message = getError(field);
+        box.textContent = message;
+        if (message !== "") {
+          field.setAttribute("aria-invalid", "true");
+          return false;
+        }
+        field.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      fields.forEach(function (id) {
+        var field = document.getElementById(id);
+        field.addEventListener("blur", function () { showError(field); });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var firstInvalid = null;
+        fields.forEach(function (id) {
+          var field = document.getElementById(id);
+          if (!showError(field) && firstInvalid === null) {
+            firstInvalid = field;
+          }
+        });
+
+        status.className = "form-status";
+
+        if (firstInvalid !== null) {
+          status.textContent = "The form has errors. Please fix the highlighted fields.";
+          status.classList.add("failure");
+          firstInvalid.focus();
+          return;
+        }
+
+        status.textContent = "Thank you! Your message was validated successfully. (This demo has no backend, so nothing is actually sent.)";
+        status.classList.add("success");
+        status.focus();
+        form.reset();
+      });
+    });
+  </script>
+</body>
+  </html>
