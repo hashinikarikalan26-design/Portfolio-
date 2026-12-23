@@ -1,387 +1,494 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | Your Name – Web Development Portfolio</title>
-  <meta name="description" content="Personal portfolio of Your Name, a college student and web development intern at Thiranex learning HTML5, CSS and JavaScript.">
-  <meta name="keywords" content="portfolio, web developer, HTML5, student, intern, Your Name">
-  <meta name="author" content="Your Name">
-  <meta name="theme-color" content="#0f172a">
-  <meta property="og:title" content="Your Name – Web Development Portfolio">
-  <meta property="og:description" content="Personal portfolio of a college student and web development intern.">
-  <meta property="og:type" content="website">
-  <style>
-    /* ---------- Base ---------- */
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-      color: #1a1a2e;
-      background: #ffffff;
-    }
-    img { max-width: 100%; height: auto; }
-    a { color: #1d4ed8; }
-    a:hover { color: #1e3a8a; }
-    h1, h2, h3 { line-height: 1.25; color: #0f172a; }
-    h1:focus { outline: none; }
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    /* ---------- Keyboard focus ---------- */
-    a:focus-visible, button:focus-visible,
-    input:focus-visible, textarea:focus-visible {
-      outline: 3px solid #1d4ed8;
-      outline-offset: 3px;
-    }
-    .site-header a:focus-visible { outline-color: #facc15; }
+    <title>Hashini K | Portfolio</title>
 
-    /* ---------- Skip link and hidden text ---------- */
-    .skip-link {
-      position: absolute; left: 1rem; top: -4rem;
-      padding: 0.75rem 1rem;
-      background: #facc15; color: #000; font-weight: bold; z-index: 100;
-    }
-    .skip-link:focus { top: 1rem; }
-    .visually-hidden {
-      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    /* ---------- Header and nav ---------- */
-    .site-header {
-      background: #0f172a; color: #ffffff;
-      padding: 1rem 1.5rem;
-      display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 1rem;
-    }
-    .brand { margin: 0; font-size: 1.4rem; font-weight: bold; }
-    .nav-list {
-      list-style: none; margin: 0; padding: 0;
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-    }
-    .nav-list a {
-      display: block; padding: 0.5rem 0.9rem;
-      color: #ffffff; text-decoration: none; border-radius: 4px;
-    }
-    .nav-list a:hover { background: #1e293b; text-decoration: underline; }
-    .nav-list a[aria-current="page"] {
-      background: #1d4ed8; font-weight: bold; text-decoration: underline;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.7;
+        }
 
-    /* ---------- Main ---------- */
-    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
-    section { margin-bottom: 2.5rem; }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #020617;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-    /* ---------- Hero ---------- */
-    .hero {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 2rem;
-      background: #eff6ff; padding: 2rem; border-radius: 8px;
-    }
-    .hero-text { flex: 1 1 300px; }
-    .hero-image { margin: 0; }
-    .hero-image img, .two-column img { border-radius: 50%; }
-    .lead { font-size: 1.15rem; }
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
 
-    /* ---------- Buttons ---------- */
-    .button {
-      display: inline-block; padding: 0.7rem 1.4rem; margin: 0.25rem 0.5rem 0.25rem 0;
-      background: #1d4ed8; color: #ffffff; font-size: 1rem; font-weight: bold;
-      text-decoration: none; border: 2px solid #1d4ed8; border-radius: 6px; cursor: pointer;
-    }
-    .button:hover { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
-    .button-outline { background: transparent; color: #1d4ed8; }
-    .button-outline:hover { background: #1d4ed8; color: #ffffff; }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
 
-    /* ---------- Cards ---------- */
-    .card-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
-    }
-    .card {
-      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 1rem 1.25rem; margin-bottom: 1rem;
-    }
-    .card h3 { margin-top: 0; }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
 
-    /* ---------- About ---------- */
-    .two-column { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
-    .two-column > div { flex: 1 1 300px; }
-    .two-column figure { margin: 0; text-align: center; }
-    figcaption { font-size: 0.9rem; color: #334155; }
+        nav a:hover {
+            color: #38bdf8;
+        }
 
-    .timeline { list-style: none; padding: 0; margin: 0; }
+        section {
+            padding: 65px 8%;
+            scroll-margin-top: 80px;
+        }
 
-    /* ---------- Aside ---------- */
-    .note {
-      background: #fefce8; border-left: 6px solid #a16207;
-      padding: 1rem 1.25rem; border-radius: 4px;
-    }
-    .note h2 { margin-top: 0; font-size: 1.25rem; }
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+        }
 
-    /* ---------- Form ---------- */
-    .form-group { margin-bottom: 1.25rem; max-width: 520px; }
-    label { display: block; margin-bottom: 0.3rem; font-weight: bold; }
-    input[type="text"], input[type="email"], textarea {
-      display: block; width: 100%; padding: 0.65rem; font-size: 1rem;
-      font-family: inherit; color: #1a1a2e; background: #ffffff;
-      border: 2px solid #475569; border-radius: 4px;
-    }
-    input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b91c1c; }
-    .hint { display: block; margin-top: 0.25rem; font-size: 0.9rem; color: #334155; }
-    .error-message {
-      display: block; margin-top: 0.25rem; font-size: 0.95rem;
-      font-weight: bold; color: #b91c1c;
-    }
-    .form-status { max-width: 520px; }
-    .form-status.success {
-      padding: 0.75rem 1rem; margin-bottom: 1rem; background: #dcfce7;
-      color: #14532d; border: 2px solid #166534; border-radius: 4px;
-    }
-    .form-status.failure {
-      padding: 0.75rem 1rem; margin-bottom: 1rem; background: #fee2e2;
-      color: #7f1d1d; border: 2px solid #b91c1c; border-radius: 4px;
-    }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
 
-    /* ---------- Footer ---------- */
-    .site-footer { background: #0f172a; color: #ffffff; text-align: center; padding: 1.5rem; }
-    .site-footer p { margin: 0.25rem 0; }
-    .site-footer a { color: #93c5fd; }
-    .site-footer a:focus-visible { outline-color: #facc15; }
-  </style>
+        h1 {
+            font-size: clamp(36px, 7vw, 65px);
+            color: #38bdf8;
+        }
+
+        h2 {
+            font-size: 30px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #7dd3fc;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #020617;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        .btn:hover {
+            background: #7dd3fc;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .alternate {
+            background: #111c30;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: #1e3a5f;
+            color: #bae6fd;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .contact a {
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #020617;
+            text-align: center;
+            padding: 22px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            section {
+                padding: 40px 6%;
+                scroll-margin-top: 130px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <p class="brand">Your Name</p>
-    <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        <li><a href="#home" data-page="home">Home</a></li>
-        <li><a href="#about" data-page="about">About Me</a></li>
-        <li><a href="#skills" data-page="skills">Skills</a></li>
-        <li><a href="#projects" data-page="projects">Projects</a></li>
-        <li><a href="#education" data-page="education">Education</a></li>
-        <li><a href="#contact" data-page="contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Hashini K</div>
 
-  <main id="main-content">
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#internship">Internship</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- ===================== HOME ===================== -->
-    <div class="page" id="home" data-title="Home">
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-text">
-          <h1 id="hero-heading" tabindex="-1">Hi, I'm Your Name</h1>
-          <p class="lead">I am a college student and web development intern at Thiranex. I build simple, accessible websites using HTML5, CSS and JavaScript.</p>
-          <p>
-            <a class="button" href="#projects">View My Projects</a>
-            <a class="button button-outline" href="#contact">Contact Me</a>
-          </p>
-        </div>
-        <figure class="hero-image">
-          <img class="profile-img" width="200" height="200" alt="Profile picture of Your Name, a student developer">
-        </figure>
-      </section>
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="avatar">HK</div>
 
-      <section aria-labelledby="focus-heading">
-        <h2 id="focus-heading">What I Focus On</h2>
-        <div class="card-grid">
-          <article class="card">
-            <h3>Semantic HTML</h3>
-            <p>I write meaningful markup so that browsers, search engines and assistive technologies understand my pages.</p>
-          </article>
-          <article class="card">
-            <h3>Accessibility</h3>
-            <p>I care about keyboard navigation, readable colors and screen-reader friendly forms so everyone can use my work.</p>
-          </article>
-          <article class="card">
-            <h3>Continuous Learning</h3>
-            <p>As an intern, I am growing every day by building real projects and learning from feedback.</p>
-          </article>
-        </div>
-      </section>
+        <h1>Hashini K</h1>
 
-      <aside class="note" aria-labelledby="home-aside">
-        <h2 id="home-aside">Currently</h2>
-        <p>Interning at Thiranex and learning web development. Open to collaboration and learning opportunities.</p>
-      </aside>
-    </div>
+        <p class="subtitle">
+            B.Sc. Computer Science Student
+        </p>
 
-    <!-- ===================== ABOUT ===================== -->
-    <div class="page" id="about" data-title="About Me">
-      <h1 tabindex="-1">About Me</h1>
+        <p class="subtitle">
+            Java Developer | Web Development Enthusiast
+        </p>
 
-      <section class="two-column" aria-labelledby="story-heading">
+        <p>
+            Bishop Heber College, Trichy
+        </p>
+
         <div>
-          <h2 id="story-heading">My Story</h2>
-          <p>Hello! I am Your Name, a student at Your College Name. I became interested in web development when I built my first web page and saw my own text appear in the browser.</p>
-          <p>I am currently a web development intern at Thiranex, where I am learning how professional websites are planned and built. This portfolio is my first internship project.</p>
+            <a href="#projects" class="btn">
+                View Projects
+            </a>
+
+            <a href="#contact" class="btn">
+                Contact Me
+            </a>
         </div>
-        <figure>
-          <img class="profile-img" width="200" height="200" alt="Profile picture of Your Name">
-          <figcaption>Your Name, web development intern</figcaption>
-        </figure>
-      </section>
+    </section>
 
-      <section aria-labelledby="interests-heading">
-        <h2 id="interests-heading">My Interests</h2>
-        <article class="card">
-          <h3>Web Development</h3>
-          <p>I enjoy turning ideas into working pages and learning how the web works.</p>
-        </article>
-        <article class="card">
-          <h3>Accessible Design</h3>
-          <p>I believe the web should be usable by everyone, regardless of ability.</p>
-        </article>
-        <article class="card">
-          <h3>Beyond Coding</h3>
-          <p>In my free time I enjoy reading, music and exploring new technology.</p>
-        </article>
-      </section>
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
 
-      <aside class="note" aria-labelledby="facts-heading">
-        <h2 id="facts-heading">Quick Facts</h2>
-        <ul>
-          <li>Role: Web Development Intern</li>
-          <li>Company: Thiranex</li>
-          <li>College: Your College Name</li>
-          <li>Learning: HTML5, CSS, JavaScript</li>
-        </ul>
-      </aside>
-    </div>
+        <p>
+            Hi! I am Hashini K, a second-year
+            B.Sc. Computer Science student at
+            Bishop Heber College, Trichy.
+        </p>
 
-    <!-- ===================== SKILLS ===================== -->
-    <div class="page" id="skills" data-title="Skills">
-      <h1 tabindex="-1">My Skills</h1>
+        <p>
+            I am passionate about programming,
+            web development and software development.
+            I have knowledge of Java and Python
+            and enjoy learning new technologies
+            and developing practical applications.
+        </p>
 
-      <section aria-labelledby="technical-heading">
-        <h2 id="technical-heading">Technical Skills</h2>
-        <div class="card-grid">
-          <article class="card">
-            <h3>HTML5</h3>
-            <p>Semantic elements, forms, accessibility attributes and SEO-friendly structure.</p>
-            <p><strong>Level:</strong> Beginner – Intermediate</p>
-          </article>
-          <article class="card">
-            <h3>CSS3</h3>
-            <p>Basic styling, colors, typography and simple layouts.</p>
-            <p><strong>Level:</strong> Beginner</p>
-          </article>
-          <article class="card">
-            <h3>JavaScript</h3>
-            <p>DOM basics, events and simple form validation.</p>
-            <p><strong>Level:</strong> Beginner</p>
-          </article>
-          <article class="card">
-            <h3>Git &amp; GitHub</h3>
-            <p>Saving code history and sharing projects online.</p>
-            <p><strong>Level:</strong> Beginner</p>
-          </article>
+        <p>
+            I completed the NPTEL Java Programming
+            course with a score of 97%.
+            I am currently gaining practical
+            experience through a web development
+            internship at Thiranex.
+        </p>
+
+        <p>
+            My career goal is to become a skilled
+            software developer and work in a
+            reputed IT company.
+        </p>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="alternate">
+        <h2>Education</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>B.Sc. Computer Science</h3>
+
+                <p>
+                    Bishop Heber College, Trichy
+                </p>
+
+                <p>
+                    Second Year
+                </p>
+
+                <p>
+                    Currently Pursuing
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Higher Secondary Education</h3>
+
+                <p>
+                    Bharathidasan Matric
+                    Hr. Sec. School
+                </p>
+
+                <p>
+                    Class 12
+                </p>
+            </div>
+
         </div>
-      </section>
+    </section>
 
-      <section aria-labelledby="tools-heading">
-        <h2 id="tools-heading">Tools I Use</h2>
-        <ul>
-          <li>Visual Studio Code</li>
-          <li>Google Chrome DevTools</li>
-          <li>Google Lighthouse</li>
-          <li>Git and GitHub</li>
-        </ul>
-      </section>
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
 
-      <section aria-labelledby="soft-heading">
-        <h2 id="soft-heading">Soft Skills</h2>
-        <ul>
-          <li>Problem solving</li>
-          <li>Teamwork and communication</li>
-          <li>Time management</li>
-          <li>Willingness to learn and accept feedback</li>
-        </ul>
-      </section>
+        <div class="skills">
+            <span class="skill">Java</span>
+            <span class="skill">Python</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Java AWT</span>
+            <span class="skill">Java Swing</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">NetBeans</span>
+            <span class="skill">GitHub</span>
+        </div>
+    </section>
 
-      <aside class="note" aria-labelledby="learning-heading">
-        <h2 id="learning-heading">Currently Learning</h2>
-        <p>Responsive design, advanced CSS layouts and more JavaScript.</p>
-      </aside>
-    </div>
+    <!-- Projects Section -->
+    <section id="projects" class="alternate">
+        <h2>My Projects</h2>
 
-    <!-- ===================== PROJECTS ===================== -->
-    <div class="page" id="projects" data-title="Projects">
-      <h1 tabindex="-1">My Projects</h1>
+        <div class="cards">
 
-      <section aria-labelledby="featured-heading">
-        <h2 id="featured-heading">Featured Projects</h2>
+            <div class="card">
+                <h3>
+                    Campus Placement Registration System
+                </h3>
 
-        <article class="card">
-          <h3>Multi-Page Portfolio Website</h3>
-          <p>An accessible, SEO-friendly portfolio built with semantic HTML5 as part of my Thiranex internship.</p>
-          <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
-          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – Portfolio Website project</span></a></p>
-        </article>
+                <p>
+                    <strong>Technology:</strong>
+                    Java, AWT
+                </p>
 
-        <article class="card">
-          <h3>To-Do List App</h3>
-          <p>A simple task manager where users can add and remove tasks. It helped me practice JavaScript events and the DOM.</p>
-          <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
-          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – To-Do List App project</span></a></p>
-        </article>
+                <p>
+                    A desktop application designed
+                    to collect student details,
+                    academic information, skills
+                    and company preferences for
+                    campus placement registration.
+                </p>
 
-        <article class="card">
-          <h3>Landing Page Design</h3>
-          <p>A one-page landing page for a fictional café, focused on clean structure and readable colors.</p>
-          <p><strong>Technologies:</strong> HTML5, CSS3</p>
-          <p><a href="https://github.com/your-username">View on GitHub<span class="visually-hidden"> – Landing Page project</span></a></p>
-        </article>
-      </section>
+                <p>
+                    Includes a graphical user
+                    interface and registration
+                    confirmation.
+                </p>
+            </div>
 
-      <aside class="note" aria-labelledby="proj-note">
-        <h2 id="proj-note">Note</h2>
-        <p>Replace these sample projects and links with your own work as you build more.</p>
-      </aside>
-    </div>
+            <div class="card">
+                <h3>Java Swing Application</h3>
 
-    <!-- ===================== EDUCATION ===================== -->
-    <div class="page" id="education" data-title="Education">
-      <h1 tabindex="-1">Education</h1>
+                <p>
+                    <strong>Technology:</strong>
+                    Java, Swing
+                </p>
 
-      <section aria-labelledby="academic-heading">
-        <h2 id="academic-heading">Academic Background</h2>
-        <ol class="timeline">
-          <li>
-            <article class="card">
-              <h3>Bachelor's Degree in Your Field</h3>
-              <p>Your College Name</p>
-              <p><time datetime="2024">2024</time> – <time datetime="2028">2028 (expected)</time></p>
-              <p>Studying core computer science subjects and building web projects.</p>
-            </article>
-          </li>
-          <li>
-            <article class="card">
-              <h3>Higher Secondary (Class 12)</h3>
-              <p>Your School Name</p>
-              <p><time datetime="2024">Completed 2024</time></p>
-              <p>Completed with a focus on science and mathematics.</p>
-            </article>
-          </li>
-        </ol>
-      </section>
+                <p>
+                    A graphical desktop application
+                    developed using Java Swing
+                    to practise event handling
+                    and GUI development.
+                </p>
+            </div>
 
-      <section aria-labelledby="cert-heading">
-        <h2 id="cert-heading">Certifications &amp; Training</h2>
-        <article class="card">
-          <h3>Web Development Internship</h3>
-          <p>Thiranex – <time datetime="2026">2026</time></p>
-          <p>Hands-on training in HTML5, accessibility and SEO.</p>
-        </article>
-      </section>
+            <div class="card">
+                <h3>Personal Portfolio Website</h3>
 
-      <aside class="note" aria-labelledby="goal-heading">
-        <h2 id="goal-heading">Learning Goal</h2>
-        <p>To become a skilled front-end developer who builds accessible web experiences.</p>
-      </aside>
-    </div>
+                <p>
+                    <strong>Technology:</strong>
+                    HTML, CSS, JavaScript
+                </p>
 
-    <!-- ===================== CONTACT ===================== -->
-    <div class="page" id="contact" data-title="Contact">
-      <h1 tabindex="-1">Contact Me</h1>
+                <p>
+                    A responsive personal portfolio
+                    website showcasing my education,
+                    technical skills, projects,
+                    internship and certificates.
+                </p>
+
+                <a class="btn"
+                   href="https://github.com/hashinikarikalan26-design/Portfolio-"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View Source Code
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Internship Section -->
+    <section id="internship">
+        <h2>Internship Experience</h2>
+
+        <div class="card">
+            <h3>Web Development Intern</h3>
+
+            <p>
+                <strong>Company:</strong> Thiranex
+            </p>
+
+            <p>
+                <strong>Domain:</strong> Web Development
+            </p>
+
+            <p>
+                <strong>Status:</strong> Ongoing
+            </p>
+
+            <p>
+                Gaining practical knowledge
+                in web development, website
+                creation and front-end
+                development technologies.
+            </p>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="alternate">
+        <h2>Certifications & Achievements</h2>
+
+        <div class="card">
+            <h3>NPTEL – Java Programming</h3>
+
+            <p>
+                <strong>Score: 97%</strong>
+            </p>
+
+            <p>
+                Successfully completed the NPTEL
+                Java Programming course and
+                examination with a score of 97%.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:hashinikarikalan26@gmail.com">
+                hashinikarikalan26@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/hashinikarikalan26-design"
+               target="_blank"
+               rel="noopener noreferrer">
+                hashinikarikalan26-design
+            </a>
+        </p>
+
+        <p>
+            <strong>Location:</strong> Tamil Nadu, India
+        </p>
+
+        <a class="btn"
+           href="mailto:hashinikarikalan26@gmail.com">
+            Send Email
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; <span id="year"></span>
+            Hashini K. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
